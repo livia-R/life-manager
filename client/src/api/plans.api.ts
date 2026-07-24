@@ -8,6 +8,10 @@ export const plansApi = {
     if (status) params.set('status', status);
     return api.get<Plan[]>(`/plans?${params}`);
   },
+  getAllCompleted: () => api.get<Plan[]>('/plans/completed'),
+  getByMandalaCellRef: (cellRef: string) => {
+    return api.get<Plan[]>(`/plans?mandala_cell_ref=${cellRef}`);
+  },
   get: (id: number) => api.get<Plan>(`/plans/${id}`),
   create: (data: Partial<Plan>) => api.post<Plan>('/plans', data),
   update: (id: number, data: Partial<Plan>) => api.put<Plan>(`/plans/${id}`, data),

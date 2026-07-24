@@ -2,5 +2,9 @@ node_modules/
 dist/
 *.db
 server/data/*.db
+server/data/backups/
 .env
 .DS_Store
+
+# Screenshots
+screenshot_*.png

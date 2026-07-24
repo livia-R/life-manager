@@ -239,11 +239,83 @@ export async function initDatabase(): Promise<void> {
     );
   `);
 
+  // 迁移：给 plans 表添加 mandala_cell_ref 列
+  try {
+    wrapper.exec(`ALTER TABLE plans ADD COLUMN mandala_cell_ref TEXT`);
+  } catch (e) {
+    // 列已存在则忽略
+  }
+
+  // 迁移：给 wishes 表添加 xp_cost 列
+  try {
+    wrapper.exec(`ALTER TABLE wishes ADD COLUMN xp_cost INTEGER NOT NULL DEFAULT 10`);
+  } catch (e) {
+    // 列已存在则忽略
+  }
+
+  // 迁移：给 user_stats 表添加 plans_completed 列
+  try {
+    wrapper.exec(`ALTER TABLE user_stats ADD COLUMN plans_completed INTEGER NOT NULL DEFAULT 0`);
+  } catch (e) {
+    // 列已存在则忽略
+  }
+
   // 曼陀罗计划表
   wrapper.exec(`
     CREATE TABLE IF NOT EXISTS mandala_plans (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       grids TEXT NOT NULL DEFAULT '[]',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+
+  // 小确幸独立表
+  wrapper.exec(`
+    CREATE TABLE IF NOT EXISTS little_happiness (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      content TEXT NOT NULL,
+      date TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+
+  // UpUp能量独立表
+  wrapper.exec(`
+    CREATE TABLE IF NOT EXISTS upup_energy (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      content TEXT NOT NULL,
+      date TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+
+  // 成就表（手动添加的成就）
+  wrapper.exec(`
+    CREATE TABLE IF NOT EXISTS achievements (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      description TEXT DEFAULT '',
+      category TEXT DEFAULT 'personal',
+      achieved_at TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+
+  // 关键路径（人生路径）
+  wrapper.exec(`
+    CREATE TABLE IF NOT EXISTS life_paths (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      description TEXT DEFAULT '',
+      mandala_cell_ref TEXT,
+      target_date TEXT,
+      status TEXT NOT NULL DEFAULT 'active',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      completed_at TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );

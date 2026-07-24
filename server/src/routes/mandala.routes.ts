@@ -32,7 +32,7 @@ router.get('/', (req: Request, res: Response) => {
 
     // 解析 grids JSON
     mandala.grids = JSON.parse(mandala.grids);
-    res.json(mandala);
+    res.json({ success: true, data: mandala });
   } catch (error) {
     console.error('获取曼陀罗失败:', error);
     res.status(500).json({ error: '服务器错误' });
@@ -77,7 +77,7 @@ router.put('/', (req: Request, res: Response) => {
     // 返回更新后的数据
     mandala = db.prepare('SELECT * FROM mandala_plans LIMIT 1').get();
     mandala.grids = JSON.parse(mandala.grids);
-    res.json(mandala);
+    res.json({ success: true, data: mandala });
   } catch (error) {
     console.error('更新曼陀罗失败:', error);
     res.status(500).json({ error: '服务器错误' });

@@ -9,7 +9,7 @@ interface GlassCardProps {
 export default function GlassCard({ children, className = '', onClick }: GlassCardProps) {
   return (
     <div
-      className={`glass-card p-6 ${onClick ? 'cursor-pointer hover:bg-cyber-cyan/10 transition-colors' : ''} ${className}`}
+      className={`glass-card ${onClick ? 'cursor-pointer hover:bg-cyber-cyan/10 transition-colors' : ''} ${className}`}
       onClick={onClick}
     >
       {children}

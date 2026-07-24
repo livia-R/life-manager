@@ -4,6 +4,18 @@ import * as plansService from '../services/plans.service.js';
 export function getPlans(req: Request, res: Response): void {
   const type = req.query.type as string | undefined;
   const status = req.query.status as string | undefined;
+  const mandalaCellRef = req.query.mandala_cell_ref as string | undefined;
+  
+  if (mandalaCellRef) {
+    const plan = plansService.getPlanByMandalaCellRef(mandalaCellRef);
+    if (plan) {
+      res.json([plan]);
+    } else {
+      res.json([]);
+    }
+    return;
+  }
+  
   const plans = plansService.getAllPlans(type, status);
   res.json(plans);
 }
@@ -67,4 +79,9 @@ export function getMonthlyContributions(req: Request, res: Response): void {
   const month = parseInt(monthParam);
   const contributions = plansService.getMonthlyContributions(year, month);
   res.json(contributions);
+}
+
+export function getAllCompletedPlans(_req: Request, res: Response): void {
+  const plans = plansService.getAllCompletedPlans();
+  res.json(plans);
 }

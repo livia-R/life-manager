@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
 import Dashboard from './pages/Dashboard';
-import Tasks from './pages/Tasks';
 import Wishes from './pages/Wishes';
 import Plans from './pages/Plans';
-import Diary from './pages/Diary';
+import LifeMemories from './pages/LifeMemories';
 import Report from './pages/Report';
+import Achievements from './pages/Achievements';
 
 function App() {
   return (
@@ -13,11 +13,11 @@ function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/tasks" element={<Tasks />} />
           <Route path="/wishes" element={<Wishes />} />
           <Route path="/plans" element={<Plans />} />
-          <Route path="/diary" element={<Diary />} />
+          <Route path="/life-memories/*" element={<LifeMemories />} />
           <Route path="/report" element={<Report />} />
+          <Route path="/achievements" element={<Achievements />} />
         </Route>
       </Routes>
     </BrowserRouter>

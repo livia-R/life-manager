@@ -1,4 +1,5 @@
 import { getDb } from '../config/database.js';
+import { addXP } from './stats.service.js';
 
 export interface Plan {
   id: number;
@@ -12,6 +13,7 @@ export interface Plan {
   end_date: string;
   sort_order: number;
   completed_at: string | null;
+  mandala_cell_ref?: string | null;
   created_at: string;
   updated_at: string;
   children?: Plan[];
@@ -42,6 +44,15 @@ export function getAllPlans(type?: string, status?: string): Plan[] {
   }));
 }
 
+// 获取所有已完成的计划（包括子计划）
+export function getAllCompletedPlans(): Plan[] {
+  const db = getDb();
+  const plans = db.prepare(`
+    SELECT * FROM plans WHERE status = 'completed' ORDER BY completed_at DESC
+  `).all() as Plan[];
+  return plans;
+}
+
 function getChildPlans(parentId: number): Plan[] {
   const db = getDb();
   const plans = db.prepare(`
@@ -59,12 +70,6 @@ export function getPlanById(id: number): Plan | undefined {
   const plan = db.prepare('SELECT * FROM plans WHERE id = ?').get(id) as Plan | undefined;
   if (plan) {
     plan.children = getChildPlans(plan.id);
-    // 加载关联任务
-    plan.tasks = db.prepare(`
-      SELECT t.* FROM tasks t
-      JOIN plan_task_links ptl ON t.id = ptl.task_id
-      WHERE ptl.plan_id = ?
-    `).all(id);
   }
   return plan;
 }
@@ -73,23 +78,34 @@ export function createPlan(data: {
   title: string;
   description?: string;
   parent_id?: number;
+  mandala_cell_ref?: string;
   type: 'yearly' | 'monthly' | 'daily';
   start_date: string;
   end_date: string;
 }): Plan {
   const db = getDb();
   const result = db.prepare(`
-    INSERT INTO plans (title, description, parent_id, type, start_date, end_date)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO plans (title, description, parent_id, type, start_date, end_date, mandala_cell_ref)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
   `).run(
     data.title,
     data.description || '',
     data.parent_id || null,
     data.type,
     data.start_date,
-    data.end_date
+    data.end_date,
+    data.mandala_cell_ref || null
   );
   return getPlanById(result.lastInsertRowid as number)!;
+}
+
+export function getPlanByMandalaCellRef(cellRef: string): Plan | undefined {
+  const db = getDb();
+  const plan = db.prepare('SELECT * FROM plans WHERE mandala_cell_ref = ? AND parent_id IS NULL').get(cellRef) as Plan | undefined;
+  if (plan) {
+    plan.children = getChildPlans(plan.id);
+  }
+  return plan;
 }
 
 export function updatePlan(id: number, data: Partial<Plan>): Plan | undefined {
@@ -120,11 +136,24 @@ export function deletePlan(id: number): boolean {
 
 export function completePlan(id: number): Plan | undefined {
   const db = getDb();
+  const plan = db.prepare('SELECT * FROM plans WHERE id = ? AND status != ?').get(id, 'completed') as Plan | undefined;
+  if (!plan) return getPlanById(id);
+
   db.prepare(`
     UPDATE plans 
     SET status = 'completed', progress = 100, completed_at = datetime('now'), updated_at = datetime('now')
     WHERE id = ?
   `).run(id);
+
+  // 每完成一个计划获得 1 XP（仅主计划，子计划不计）
+  if (!plan.parent_id) {
+    addXP(1);
+    // 增加完成计划计数
+    db.prepare(`
+      UPDATE user_stats SET plans_completed = plans_completed + 1, updated_at = datetime('now') WHERE id = 1
+    `).run();
+  }
+
   return getPlanById(id);
 }
 

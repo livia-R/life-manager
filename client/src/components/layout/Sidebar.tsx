@@ -3,11 +3,11 @@ import { NavLink } from 'react-router-dom';
 
 const navItems = [
   { path: '/', label: '仪表盘' },
-  { path: '/tasks', label: '任务' },
   { path: '/plans', label: '计划' },
-  { path: '/diary', label: '日记' },
+  { path: '/life-memories', label: '人生常记' },
   { path: '/wishes', label: '许愿池' },
   { path: '/report', label: '年度报告' },
+  { path: '/achievements', label: '成就殿堂' },
 ];
 
 export default function Sidebar() {

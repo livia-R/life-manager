@@ -26,7 +26,7 @@ export default function Header() {
             <LevelBadge level={userStats.level} />
             <XPBar xp={userStats.xp} xpToNext={userStats.xp_to_next} />
             <div className="text-sm text-cyber-cyan/60">
-              <span className="text-cyber-magenta font-semibold">{userStats.tasks_completed}</span> 任务完成
+              <span className="text-cyber-magenta font-semibold">{userStats.plans_completed}</span> 计划完成
             </div>
           </>
         )}

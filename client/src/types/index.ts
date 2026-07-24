@@ -6,26 +6,10 @@ export interface UserStats {
   total_xp: number;
   xp_to_next: number;
   tasks_completed: number;
+  plans_completed: number;
   wishes_fulfilled: number;
   created_at: string;
   updated_at: string;
-}
-
-// 任务
-export interface Task {
-  id: number;
-  parent_id: number | null;
-  title: string;
-  description: string;
-  priority: 1 | 2 | 3 | 4; // 1=紧急 2=重要 3=普通 4=低
-  deadline: string | null;
-  status: 'pending' | 'in_progress' | 'completed';
-  xp_reward: number;
-  sort_order: number;
-  completed_at: string | null;
-  created_at: string;
-  updated_at: string;
-  children?: Task[];
 }
 
 // 许愿池
@@ -34,22 +18,10 @@ export interface Wish {
   title: string;
   description: string;
   status: 'pending' | 'fulfilled';
-  fulfilled_by_task_id: number | null;
+  xp_cost: number;
   fulfilled_at: string | null;
   created_at: string;
   updated_at: string;
-}
-
-// 宝箱记录
-export interface LootboxRecord {
-  id: number;
-  task_id: number;
-  wish_id: number | null;
-  xp_gained: number;
-  is_fallback: number;
-  created_at: string;
-  wish?: Wish;
-  task?: Task;
 }
 
 // 计划
@@ -64,11 +36,11 @@ export interface Plan {
   start_date: string;
   end_date: string;
   sort_order: number;
+  mandala_cell_ref?: string | null;
   completed_at: string | null;
   created_at: string;
   updated_at: string;
   children?: Plan[];
-  tasks?: Task[];
 }
 
 // 日记
@@ -118,19 +90,6 @@ export interface YearlyReport {
   updated_at: string;
 }
 
-// 完成任务响应
-export interface CompleteTaskResponse {
-  task: Task;
-  xp_gained: number;
-  leveled_up: boolean;
-  new_level?: number;
-  lootbox: {
-    wish?: Wish;
-    xp_gained: number;
-    is_fallback: boolean;
-  };
-}
-
 // 曼陀罗计划表
 export interface MandalaPlan {
   id: number;
@@ -140,8 +99,39 @@ export interface MandalaPlan {
       cell_id: number; // 1-9，每个九宫格内的格子编号
       content: string; // 用户填写的内容
       completed: boolean; // 是否完成
+      priority: boolean; // 是否优先
     }>;
   }>;
   created_at: string;
   updated_at: string;
+}
+
+// 手动成就
+export interface Achievement {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  achieved_at: string;
+  created_at: string;
+  updated_at: string;
+}
+
+// 关键路径
+export interface LifePath {
+  id: number;
+  title: string;
+  description: string;
+  mandala_cell_ref: string | null;
+  target_date: string | null;
+  status: 'active' | 'completed' | 'archived';
+  sort_order: number;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  mandala_content?: string;
+  plan_stats?: {
+    total: number;
+    completed: number;
+  };
 }

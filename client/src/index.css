@@ -59,17 +59,16 @@
 @layer components {
   /* 赛博朋克毛玻璃效果 */
   .glass {
-    @apply bg-bg-card/80 backdrop-blur-md border border-cyber-cyan/20;
-    box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+    @apply bg-bg-card/60 backdrop-blur-sm;
   }
 
   .glass-card {
-    @apply glass rounded-xl shadow-lg transition-all duration-300;
+    @apply glass rounded-lg border-l-2 border-l-cyber-cyan/60 pl-4 py-4 transition-all duration-300;
   }
 
   .glass-card:hover {
-    @apply border-cyber-cyan/40;
-    box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+    @apply border-l-cyber-cyan bg-bg-card/80;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
   }
 
   /* 霓虹发光文字 */

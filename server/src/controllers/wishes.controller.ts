@@ -41,3 +41,13 @@ export function deleteWish(req: Request, res: Response): void {
   }
   res.json({ success: true });
 }
+
+export function redeemWish(req: Request, res: Response): void {
+  const id = Array.isArray(req.params.id) ? parseInt(req.params.id[0]) : parseInt(req.params.id);
+  const result = wishesService.redeemWish(id);
+  if (!result.success) {
+    res.status(400).json({ message: result.message });
+    return;
+  }
+  res.json(result);
+}

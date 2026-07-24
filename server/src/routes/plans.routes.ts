@@ -4,6 +4,7 @@ import * as plansController from '../controllers/plans.controller.js';
 const router = Router();
 
 router.get('/', plansController.getPlans);
+router.get('/completed', plansController.getAllCompletedPlans);
 router.get('/yearly/:year/progress', plansController.getYearlyProgress);
 router.get('/monthly/:year/:month/contributions', plansController.getMonthlyContributions);
 router.get('/:id', plansController.getPlan);
