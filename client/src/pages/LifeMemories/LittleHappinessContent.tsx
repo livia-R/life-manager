@@ -10,7 +10,7 @@ export default function LittleHappinessContent() {
   const [editingId, setEditingId] = useState<number | null>(null);
 
   const loadRecords = () => {
-    littleHappinessApi.getAll().then(res => setRecords(res.data)).catch(console.error);
+    littleHappinessApi.getAll().then(setRecords).catch(console.error);
   };
 
   useEffect(() => { 
@@ -18,10 +18,10 @@ export default function LittleHappinessContent() {
   }, []);
 
   useEffect(() => {
-    littleHappinessApi.getByDate(selectedDate).then(res => {
-      if (res.data && res.data.length > 0) {
-        setContent(res.data[0].content);
-        setEditingId(res.data[0].id);
+    littleHappinessApi.getByDate(selectedDate).then((data) => {
+      if (data && data.length > 0) {
+        setContent(data[0].content);
+        setEditingId(data[0].id);
       } else {
         setContent('');
         setEditingId(null);

@@ -17,7 +17,8 @@
     "echarts": "^5.5.1",
     "echarts-for-react": "^3.0.2",
     "canvas-confetti": "^1.9.3",
-    "html2canvas": "^1.4.1"
+    "html2canvas": "^1.4.1",
+    "sql.js": "^1.11.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
