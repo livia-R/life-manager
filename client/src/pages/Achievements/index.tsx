@@ -145,16 +145,16 @@ export default function Achievements() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">成就殿堂</h1>
-        <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-4">
+        <h1 className="text-xl md:text-2xl font-bold text-white">成就殿堂</h1>
+        <div className="flex items-center gap-2 md:gap-4">
           <GlassCard className="text-center">
-            <div className="text-accent-gold font-bold text-lg">{completedPlans.length + manualAchievements.length}</div>
+            <div className="text-accent-gold font-bold text-base md:text-lg">{completedPlans.length + manualAchievements.length}</div>
             <div className="text-primary-400 text-xs">总成就数</div>
           </GlassCard>
           <button
             onClick={() => setShowForm(true)}
-            className="px-4 py-2 bg-accent-gold/20 border border-accent-gold/40 rounded-lg text-accent-gold hover:bg-accent-gold/30 btn-bounce"
+            className="px-3 md:px-4 py-1.5 md:py-2 text-sm md:text-base bg-accent-gold/20 border border-accent-gold/40 rounded-lg text-accent-gold hover:bg-accent-gold/30 btn-bounce"
           >
             + 添加成就
           </button>
@@ -201,23 +201,23 @@ export default function Achievements() {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                   >
-                    <GlassCard className="!p-3 !py-2.5 !pr-10 group relative">
+                    <GlassCard className="!p-3 !py-2.5 !pr-3 md:!pr-10 group relative">
                       <button
                         onClick={() => handleDeletePlan(plan.id, plan.title)}
-                        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-red-400/60 hover:text-red-400 transition-opacity text-sm"
+                        className="absolute top-2 right-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 text-red-400/60 hover:text-red-400 transition-opacity text-sm"
                         title="删除"
                       >
                         ✕
                       </button>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-0">
+                        <div className="flex flex-wrap items-center gap-2 md:gap-3">
                           <span className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs">✓</span>
-                          <span className="text-white font-medium line-through decoration-primary-500/50">{plan.title}</span>
+                          <span className="text-white font-medium text-sm md:text-base line-through decoration-primary-500/50">{plan.title}</span>
                           <span className="px-2 py-0.5 rounded text-xs bg-primary-500/20 text-primary-300">
                             {typeLabels[plan.type] || plan.type}
                           </span>
                         </div>
-                        <div className="flex items-center gap-4">
+                        <div className="flex flex-wrap items-center gap-2 md:gap-4">
                           <span className="text-[11px] text-primary-600">
                             {plan.start_date} ~ {plan.end_date}
                           </span>
@@ -240,25 +240,25 @@ export default function Achievements() {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                   >
-                    <GlassCard className="!p-3 !py-2.5 !pr-10 group relative border-l-accent-gold/60">
+                    <GlassCard className="!p-3 !py-2.5 !pr-3 md:!pr-10 group relative border-l-accent-gold/60">
                       <button
                         onClick={() => handleDeleteManual(achievement.id, achievement.title)}
-                        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-red-400/60 hover:text-red-400 transition-opacity text-sm"
+                        className="absolute top-2 right-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 text-red-400/60 hover:text-red-400 transition-opacity text-sm"
                         title="删除"
                       >
                         ✕
                       </button>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-0">
+                        <div className="flex flex-wrap items-center gap-2 md:gap-3">
                           <span className="w-5 h-5 rounded-full bg-accent-gold/20 flex items-center justify-center text-accent-gold text-xs">★</span>
-                          <span className="text-white font-medium">{achievement.title}</span>
+                          <span className="text-white font-medium text-sm md:text-base">{achievement.title}</span>
                           <span className="px-2 py-0.5 rounded text-xs bg-accent-gold/20 text-accent-gold">
                             手动
                           </span>
                         </div>
-                        <div className="flex items-center gap-4">
+                        <div className="flex flex-wrap items-center gap-2 md:gap-4">
                           {achievement.description && (
-                            <span className="text-[11px] text-primary-400 truncate max-w-[200px]">
+                            <span className="text-[11px] text-primary-400 truncate max-w-[150px] md:max-w-[200px]">
                               {achievement.description}
                             </span>
                           )}
@@ -285,19 +285,19 @@ export default function Achievements() {
 
       {/* 添加成就弹窗 */}
       <Modal isOpen={showForm} onClose={() => setShowForm(false)} title="添加成就">
-        <div className="space-y-4">
+        <div className="space-y-3 md:space-y-4">
           <input
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="成就标题..."
-            className="w-full px-4 py-2 bg-dark-800 border border-white/10 rounded-lg text-white placeholder-primary-500 focus:outline-none focus:border-accent-gold/50"
+            className="w-full px-3 md:px-4 py-2 bg-dark-800 border border-white/10 rounded-lg text-white text-sm md:text-base placeholder-primary-500 focus:outline-none focus:border-accent-gold/50"
           />
           <textarea
             value={newDesc}
             onChange={(e) => setNewDesc(e.target.value)}
             placeholder="成就描述（可选）"
             rows={3}
-            className="w-full px-4 py-2 bg-dark-800 border border-white/10 rounded-lg text-white placeholder-primary-500 focus:outline-none resize-none"
+            className="w-full px-3 md:px-4 py-2 bg-dark-800 border border-white/10 rounded-lg text-white text-sm md:text-base placeholder-primary-500 focus:outline-none resize-none"
           />
           <div>
             <label className="block text-sm text-primary-300 mb-2">成就日期</label>
@@ -305,10 +305,10 @@ export default function Achievements() {
               type="date"
               value={newDate}
               onChange={(e) => setNewDate(e.target.value)}
-              className="w-full px-4 py-2 bg-dark-800 border border-white/10 rounded-lg text-white focus:outline-none focus:border-accent-gold/50"
+              className="w-full px-3 md:px-4 py-2 bg-dark-800 border border-white/10 rounded-lg text-white text-sm md:text-base focus:outline-none focus:border-accent-gold/50"
             />
           </div>
-          <button onClick={handleCreate} className="w-full py-2 bg-accent-gold/20 border border-accent-gold/40 rounded-lg text-accent-gold hover:bg-accent-gold/30 btn-bounce">
+          <button onClick={handleCreate} className="w-full py-2 text-sm md:text-base bg-accent-gold/20 border border-accent-gold/40 rounded-lg text-accent-gold hover:bg-accent-gold/30 btn-bounce">
             添加成就
           </button>
         </div>

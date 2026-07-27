@@ -135,13 +135,13 @@ export default function Dashboard() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* 欢迎区域 */}
-      <div className="glass-card p-8 text-center neon-border-cyan">
-        <h1 className="text-3xl font-bold text-glow-cyan mb-2">欢迎来到人生管理器</h1>
+      <div className="glass-card p-4 md:p-8 text-center neon-border-cyan">
+        <h1 className="text-xl md:text-3xl font-bold text-glow-cyan mb-2">欢迎来到人生管理器</h1>
         <p className="text-cyber-cyan/80">把人生变成一场升级打怪的游戏</p>
         {userStats && (
-          <div className="mt-4 flex justify-center gap-8">
+          <div className="mt-4 flex flex-wrap justify-center gap-4 md:gap-8">
             <div>
-              <div className="text-2xl font-bold text-glow-magenta">Lv.{userStats.level}</div>
+              <div className="text-xl md:text-2xl font-bold text-glow-magenta">Lv.{userStats.level}</div>
               <div className="text-xs text-cyber-cyan/70">当前等级</div>
             </div>
             <div>
@@ -163,7 +163,7 @@ export default function Dashboard() {
       {/* 关键路径 */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+          <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
             <span className="text-cyber-cyan">&#9670;</span> 关键路径
           </h2>
           <button
@@ -244,7 +244,7 @@ export default function Dashboard() {
                           )}
                         </div>
                         {/* 操作按钮 */}
-                        <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                        <div className="flex flex-col md:flex-row items-center gap-1.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex-shrink-0">
                           {hasLink && (
                             <button
                               onClick={() => navigate(`/plans?mandala_ref=${path.mandala_cell_ref}&title=${encodeURIComponent(path.mandala_content || '')}`)}
@@ -305,7 +305,7 @@ export default function Dashboard() {
 
       {/* 近期计划 */}
       <div>
-        <h2 className="text-xl font-bold text-white mb-4">近期计划</h2>
+        <h2 className="text-lg md:text-xl font-bold text-white mb-4">近期计划</h2>
         {recentPlans.length > 0 ? (
           <div className="space-y-2">
             {recentPlans.map((plan) => (
@@ -335,7 +335,7 @@ export default function Dashboard() {
 
       {/* 快捷入口 */}
       <div>
-        <h2 className="text-xl font-bold text-white mb-4">快速入口</h2>
+        <h2 className="text-lg md:text-xl font-bold text-white mb-4">快速入口</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {quickLinks.map((link) => (
             <Link key={link.to} to={link.to}>

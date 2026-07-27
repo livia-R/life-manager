@@ -30,21 +30,21 @@ export default function LifeMemories() {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 md:space-y-6 animate-fade-in">
       {/* 顶部标题和标签切换 */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2 md:gap-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-white">人生常记</h1>
+          <h1 className="text-xl md:text-2xl font-bold text-white">人生常记</h1>
         </div>
         
         {/* 标签页切换 */}
         <div>
-          <div className="flex gap-4">
+          <div className="flex gap-2 md:gap-4">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => handleTabChange(tab.path)}
-                className={`px-4 py-2 rounded-lg transition-all btn-bounce text-sm font-medium border-l-4 ${
+                className={`px-3 md:px-4 py-1.5 md:py-2 rounded-lg transition-all btn-bounce text-xs md:text-sm font-medium border-l-4 ${
                   activeTab === tab.id
                     ? 'border-cyber-cyan text-cyber-cyan bg-cyber-cyan/10'
                     : 'border-transparent text-white/70 hover:text-cyber-cyan hover:bg-cyber-cyan/5'

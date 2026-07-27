@@ -152,3 +152,18 @@
     }
   }
 }
+
+  /* 手机端安全区域（iPhone 底部） */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* 手机端触摸操作：让 hover 按钮始终可见 */
+  @media (hover: none) and (pointer: coarse) {
+    .group-hover\:opacity-100 {
+      opacity: 1 !important;
+    }
+    .opacity-0 {
+      opacity: 1 !important;
+    }
+  }

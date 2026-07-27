@@ -77,16 +77,16 @@ export default function LittleHappiness() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-cyber-green">小确幸</h1>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-0">
+        <h1 className="text-xl md:text-2xl font-bold text-cyber-green">小确幸</h1>
         <p className="text-white/60 text-sm">记录生活中那些微小而美好的瞬间</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {/* 左侧：输入区域 */}
         <div className="lg:col-span-1">
           <GlassCard>
-            <h3 className="text-lg font-bold text-cyber-green mb-4">添加新记录</h3>
+            <h3 className="text-base md:text-lg font-bold text-cyber-green mb-3 md:mb-4">添加新记录</h3>
             
             <div className="mb-4">
               <label className="block text-sm text-white/70 mb-2">选择日期</label>
@@ -94,7 +94,7 @@ export default function LittleHappiness() {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full px-4 py-2 bg-dark-800/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-cyber-green/30"
+                className="w-full px-3 md:px-4 py-2 bg-dark-800/50 border border-white/10 rounded-lg text-white text-sm md:text-base focus:outline-none focus:border-cyber-green/30"
               />
             </div>
 
@@ -105,14 +105,14 @@ export default function LittleHappiness() {
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="一杯温暖的咖啡、路边的野花、陌生人的微笑..."
                 rows={8}
-                className="w-full px-4 py-3 glass border border-cyber-green/30 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-cyber-green resize-none"
+                className="w-full px-3 md:px-4 py-2 md:py-3 glass border border-cyber-green/30 rounded-lg text-white text-sm md:text-base placeholder-white/40 focus:outline-none focus:border-cyber-green resize-none"
               />
             </div>
 
             <button
               onClick={handleSave}
               disabled={!content.trim()}
-              className="w-full py-3 bg-cyber-green/20 border border-cyber-green/40 rounded-lg text-cyber-green hover:bg-cyber-green/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed btn-bounce"
+              className="w-full py-2 md:py-3 text-sm md:text-base bg-cyber-green/20 border border-cyber-green/40 rounded-lg text-cyber-green hover:bg-cyber-green/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed btn-bounce"
             >
               {editingId ? '更新记录' : '添加记录'}
             </button>
@@ -122,7 +122,7 @@ export default function LittleHappiness() {
         {/* 右侧：历史记录 */}
         <div className="lg:col-span-2">
           <GlassCard>
-            <h3 className="text-lg font-bold text-cyber-green mb-4 flex items-center justify-between">
+            <h3 className="text-base md:text-lg font-bold text-cyber-green mb-3 md:mb-4 flex items-center justify-between">
               <span>历史记录 ({records.length}条)</span>
               <span className="text-xs text-white/50 font-normal">共 {Object.keys(groupedByDate).length} 天</span>
             </h3>
@@ -146,10 +146,10 @@ export default function LittleHappiness() {
                             key={record.id}
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="p-4 bg-cyber-green/5 border border-cyber-green/20 rounded-lg group relative"
+                            className="p-3 md:p-4 bg-cyber-green/5 border border-cyber-green/20 rounded-lg group relative"
                           >
                             <p className="text-white text-sm whitespace-pre-wrap">{record.content}</p>
-                            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="absolute top-2 right-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                               <button
                                 onClick={() => handleDelete(record.id)}
                                 className="px-2 py-1 text-xs text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded"

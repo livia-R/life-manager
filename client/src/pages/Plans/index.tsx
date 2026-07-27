@@ -340,8 +340,8 @@ export default function Plans() {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">计划系统</h1>
-        <button onClick={() => setShowForm(true)} className="px-4 py-2 bg-accent-gold/20 border border-accent-gold/40 rounded-lg text-accent-gold hover:bg-accent-gold/30 btn-bounce">
+        <h1 className="text-xl md:text-2xl font-bold text-white">计划系统</h1>
+        <button onClick={() => setShowForm(true)} className="px-3 md:px-4 py-1.5 md:py-2 bg-accent-gold/20 border border-accent-gold/40 rounded-lg text-accent-gold hover:bg-accent-gold/30 btn-bounce text-sm md:text-base">
           + 新建计划
         </button>
       </div>
@@ -370,12 +370,12 @@ export default function Plans() {
               <div className="relative py-4">
                 {/* 父计划节点 */}
                 <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center">
-                  <GlassCard className="min-w-[320px] relative">
+                  <GlassCard className="min-w-full md:min-w-[320px] relative">
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-3">
-                        <span className="text-2xl">🎯</span>
+                      <div className="flex items-center gap-2 md:gap-3">
+                        <span className="text-xl md:text-2xl">🎯</span>
                         <div>
-                          <h2 className={`text-xl font-bold ${mandalaPlan.status === 'completed' ? 'line-through text-primary-500' : 'text-white'}`}>
+                          <h2 className={`text-lg md:text-xl font-bold ${mandalaPlan.status === 'completed' ? 'line-through text-primary-500' : 'text-white'}`}>
                             {mandalaPlan.title}
                           </h2>
                           <p className="text-xs text-primary-400 mt-1">
@@ -418,36 +418,39 @@ export default function Plans() {
                   <div className="mt-6">
                     {/* 树干 + 分支 SVG */}
                     <div className="flex justify-center">
-                      <div className="relative" style={{ width: `${Math.max(400, mandalaPlan.children.length * 220)}px` }}>
-                        <svg width="100%" height="50" className="overflow-visible">
-                          {/* 垂直主干 - 从父节点下来 */}
-                          <line x1="50%" y1="0" x2="50%" y2="20" stroke="#00f3ff" strokeWidth="2" opacity="0.6" />
-                          {/* 水平横干 */}
-                          <line x1="10%" y1="20" x2="90%" y2="20" stroke="#00f3ff" strokeWidth="2" opacity="0.4" />
-                          {/* 到每个子节点的分支 */}
-                          {mandalaPlan.children.map((child, idx) => {
-                            const total = mandalaPlan.children!.length;
-                            const xPos = total === 1 ? 50 : 10 + (idx / (total - 1)) * 80;
-                            return (
-                              <line key={child.id} x1={`${xPos}%`} y1="20" x2={`${xPos}%`} y2="45" stroke="#00f3ff" strokeWidth="1.5" opacity="0.3" strokeDasharray="4 3" />
-                            );
-                          })}
-                          {/* 主干底部圆点 */}
-                          <circle cx="50%" cy="20" r="3" fill="#00f3ff" opacity="0.5" />
-                        </svg>
+                      <div className="relative w-full md:w-auto" style={{ minWidth: '100%' }}>
+                        <div className="overflow-x-auto md:overflow-x-visible">
+                          <div style={{ width: `${Math.max(300, mandalaPlan.children.length * 220)}px`, margin: '0 auto' }}>
+                            <svg width="100%" height="50" className="overflow-visible">
+                              {/* 垂直主干 - 从父节点下来 */}
+                              <line x1="50%" y1="0" x2="50%" y2="20" stroke="#00f3ff" strokeWidth="2" opacity="0.6" />
+                              {/* 水平横干 */}
+                              <line x1="10%" y1="20" x2="90%" y2="20" stroke="#00f3ff" strokeWidth="2" opacity="0.4" />
+                              {/* 到每个子节点的分支 */}
+                              {mandalaPlan.children.map((child, idx) => {
+                                const total = mandalaPlan.children!.length;
+                                const xPos = total === 1 ? 50 : 10 + (idx / (total - 1)) * 80;
+                                return (
+                                  <line key={child.id} x1={`${xPos}%`} y1="20" x2={`${xPos}%`} y2="45" stroke="#00f3ff" strokeWidth="1.5" opacity="0.3" strokeDasharray="4 3" />
+                                );
+                              })}
+                              {/* 主干底部圆点 */}
+                              <circle cx="50%" cy="20" r="3" fill="#00f3ff" opacity="0.5" />
+                            </svg>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
-                    {/* 子计划卡片行 - 水平并排 */}
-                    <div className="flex justify-center gap-3 mt-1" style={{ flexWrap: 'nowrap' }}>
+                    {/* 子计划卡片行 - 手机端垂直堆叠，桌面端水平并排 */}
+                    <div className="flex flex-col md:flex-row flex-wrap justify-center gap-3 mt-1">
                       {mandalaPlan.children.map((child, index) => (
                         <motion.div
                           key={child.id}
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.1 }}
-                          className="relative"
-                          style={{ minWidth: '180px', maxWidth: '240px' }}
+                          className="relative w-full md:w-auto md:min-w-[180px] md:max-w-[240px]"
                         >
                           {/* 子节点顶部连接点 */}
                           <div className="flex justify-center -mt-1 mb-1">
@@ -581,12 +584,12 @@ export default function Plans() {
       {!mandalaRef && (
         <>
           {/* Tab 切换 */}
-          <div className="flex gap-2">
+          <div className="flex gap-1.5 md:gap-2">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-4 py-2 rounded-lg btn-bounce transition-colors ${
+                className={`px-3 md:px-4 py-1.5 md:py-2 rounded-lg btn-bounce transition-colors text-sm md:text-base ${
                   activeTab === tab.key
                     ? 'bg-primary-600/30 text-accent-gold border border-accent-gold/30'
                     : 'text-primary-300 hover:bg-white/5'
@@ -609,15 +612,15 @@ export default function Plans() {
                       <GlassCard className={`${hasChildren ? 'cursor-pointer' : ''}`} onClick={hasChildren ? () => toggleExpand(plan.id) : undefined}>
                         <div className="flex items-center justify-between">
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2 md:gap-3 flex-wrap">
                               {/* 展开箭头 */}
                               {hasChildren && (
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`text-cyber-cyan/60 transition-transform ${isExpanded ? 'rotate-90' : ''}`}>
                                   <path d="M9 18l6-6-6-6"/>
                                 </svg>
                               )}
-                              <div className={`w-3 h-3 rounded-full ${plan.status === 'completed' ? 'bg-green-400' : 'bg-primary-400'}`} />
-                              <span className={`font-medium ${plan.status === 'completed' ? 'line-through text-primary-500' : 'text-white'}`}>
+                              <div className={`w-2.5 h-2.5 md:w-3 md:h-3 rounded-full ${plan.status === 'completed' ? 'bg-green-400' : 'bg-primary-400'}`} />
+                              <span className={`font-medium text-sm md:text-base ${plan.status === 'completed' ? 'line-through text-primary-500' : 'text-white'}`}>
                                 {plan.title}
                               </span>
                               <span className="text-xs text-primary-400">{plan.start_date} ~ {plan.end_date}</span>
@@ -645,25 +648,25 @@ export default function Plans() {
                               className="w-full text-xs text-primary-300 mt-1 ml-6 bg-dark-800/50 border border-white/5 rounded px-2 py-1 focus:outline-none focus:border-cyber-cyan/30 resize-none placeholder-primary-600"
                             />
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1 md:gap-2 flex-shrink-0 ml-2">
                             <button 
                               onClick={(e) => { e.stopPropagation(); handleEdit(plan); }} 
-                              className="p-1.5 text-cyber-cyan hover:text-cyber-cyan/80 hover:bg-cyber-cyan/10 rounded transition-colors btn-bounce"
+                              className="p-1 md:p-1.5 text-cyber-cyan hover:text-cyber-cyan/80 hover:bg-cyber-cyan/10 rounded transition-colors btn-bounce"
                               title="编辑"
                             >
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
                               </svg>
                             </button>
                             {plan.status !== 'completed' && (
-                              <button onClick={(e) => { e.stopPropagation(); handleComplete(plan.id); }} className="text-green-400 hover:text-green-300 text-sm btn-bounce">完成</button>
+                              <button onClick={(e) => { e.stopPropagation(); handleComplete(plan.id); }} className="text-green-400 hover:text-green-300 text-xs md:text-sm btn-bounce">完成</button>
                             )}
-                            <button onClick={(e) => { e.stopPropagation(); handleDelete(plan.id, plan.title); }} className="p-1.5 text-red-400/60 hover:text-red-400 hover:bg-red-500/10 rounded transition-colors" title="删除">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <button onClick={(e) => { e.stopPropagation(); handleDelete(plan.id, plan.title); }} className="p-1 md:p-1.5 text-red-400/60 hover:text-red-400 hover:bg-red-500/10 rounded transition-colors" title="删除">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/>
                               </svg>
                             </button>
-                            <span className={`px-2 py-0.5 rounded text-xs ${
+                            <span className={`px-1.5 md:px-2 py-0.5 rounded text-[10px] md:text-xs ${
                               plan.status === 'completed' ? 'bg-green-500/20 text-green-300' : 'bg-blue-500/20 text-blue-300'
                             }`}>
                               {plan.status === 'completed' ? '已完成' : '进行中'}

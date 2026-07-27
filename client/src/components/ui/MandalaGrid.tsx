@@ -153,13 +153,13 @@ export default function MandalaGrid({ mandala, onUpdate }: MandalaGridProps) {
   return (
     <div className="relative">
       {/* 标题 */}
-      <h3 className="text-xl font-bold text-glow-cyan mb-4 text-center"> 曼陀罗计划表</h3>
+      <h3 className="text-lg md:text-xl font-bold text-glow-cyan mb-3 md:mb-4 text-center"> 曼陀罗计划表</h3>
 
       {/* 9个九宫格 */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-1.5 md:gap-4">
         {mandala.grids.map((grid) => (
-          <div key={grid.grid_id} className="glass-card p-2">
-            <div className="grid grid-cols-3 gap-1">
+          <div key={grid.grid_id} className="glass-card p-0.5 md:p-2">
+            <div className="grid grid-cols-3 gap-0.5 md:gap-1">
               {grid.cells.map((cell) => {
                 const isCompleted = cell.completed;
                 const isPriority = cell.priority;
@@ -186,29 +186,29 @@ export default function MandalaGrid({ mandala, onUpdate }: MandalaGridProps) {
                       >
                       {/* 优先标记 */}
                       {isPriority && !isCenter && (
-                        <div className="absolute top-0 left-0 text-orange-400 text-xs animate-pulse">
+                        <div className="absolute top-0 left-0 text-orange-400 text-[8px] md:text-xs animate-pulse">
                           🔥
                         </div>
                       )}
                       {/* 完成标记 */}
                       {isCompleted && !isCenter && (
-                        <div className={`absolute top-0 right-0 text-xs animate-pulse ${isPriority ? 'text-orange-300' : 'text-cyber-cyan'}`}>
+                        <div className={`absolute top-0 right-0 text-[8px] md:text-xs animate-pulse ${isPriority ? 'text-orange-300' : 'text-cyber-cyan'}`}>
                           ✨
                         </div>
                       )}
 
                       {/* 内容显示 */}
                       {cell.content && (
-                        <div className={`text-center line-clamp-3 ${
+                        <div className={`text-center line-clamp-2 md:line-clamp-3 ${
                           isCenter 
-                            ? 'text-sm font-bold text-cyber-cyan' 
+                            ? 'text-[11px] md:text-sm font-bold text-cyber-cyan' 
                             : isCenterGrid
-                              ? 'text-[14px] font-bold text-white/90'
+                              ? 'text-[10px] md:text-[14px] font-bold text-white/90'
                               : isPriority
-                                ? 'text-[13px] font-bold text-orange-300'
+                                ? 'text-[10px] md:text-[13px] font-bold text-orange-300'
                                 : isCompleted 
-                                  ? 'text-[13px] font-bold text-cyber-cyan' 
-                                  : 'text-[13px] font-bold text-white/70'
+                                  ? 'text-[10px] md:text-[13px] font-bold text-cyber-cyan' 
+                                  : 'text-[10px] md:text-[13px] font-bold text-white/70'
                         }`}>
                           {cell.content}
                         </div>

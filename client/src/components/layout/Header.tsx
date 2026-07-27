@@ -11,6 +11,12 @@ export default function Header() {
   }, [fetchStats]);
 
   const today = new Date().toLocaleDateString('zh-CN', {
+    month: 'long',
+    day: 'numeric',
+    weekday: 'short',
+  });
+
+  const todayFull = new Date().toLocaleDateString('zh-CN', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -18,15 +24,20 @@ export default function Header() {
   });
 
   return (
-    <header className="h-14 glass border-b border-cyber-cyan/20 flex items-center justify-between px-6">
-      <div className="text-sm text-cyber-cyan/60">{today}</div>
-      <div className="flex items-center gap-4">
+    <header className="h-12 md:h-14 glass border-b border-cyber-cyan/20 flex items-center justify-between px-3 md:px-6">
+      {/* 手机端简化日期，桌面端完整日期 */}
+      <div className="text-xs md:text-sm text-cyber-cyan/60">
+        <span className="md:hidden">{today}</span>
+        <span className="hidden md:inline">{todayFull}</span>
+      </div>
+      <div className="flex items-center gap-2 md:gap-4">
         {userStats && (
           <>
             <LevelBadge level={userStats.level} />
             <XPBar xp={userStats.xp} xpToNext={userStats.xp_to_next} />
-            <div className="text-sm text-cyber-cyan/60">
-              <span className="text-cyber-magenta font-semibold">{userStats.plans_completed}</span> 计划完成
+            <div className="text-xs md:text-sm text-cyber-cyan/60">
+              <span className="text-cyber-magenta font-semibold">{userStats.plans_completed}</span>
+              <span className="hidden md:inline"> 计划完成</span>
             </div>
           </>
         )}
